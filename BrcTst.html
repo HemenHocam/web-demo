@@ -2,36 +2,93 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Xl4wfuufMRhVlMW5lCsKwII1cySvKgLocvBnOkMP/k8='; script-src 'sha256-YUoNNIIkuKM8bGD42W5BBY+k2NX09SXXnfO4y0nmQgk='; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Burçin1 | HemenHocam</title>
+<link rel="icon" href="data:,">
 <style>
-:root {color-scheme: light dark}
-body {
- font-family: -apple-system, sans-serif;
- max-width: 960px;
- margin: auto;
- padding: 40px 24px;
- line-height: 1.7;
-}
-h1 {font-size: clamp(32px, 5vw, 56px); line-height: 1.2}
-a {color: inherit}
-.grid {
- display: grid;
- grid-template-columns: repeat(2, minmax(0,1fr));
- gap: 20px;
-}
-section {
- border: 1px solid #8884;
- border-radius: 18px;
- padding: 24px;
-}
-@media(max-width:600px) {
- .grid {grid-template-columns:1fr}
-}
+:root{color-scheme:light;--bg:#fbfaf7;--card:#fff;--text:#1b1d21;--muted:#4d525a;
+--line:#80868f;--link:#0b4fb3;--code:#efede8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121417;
+--card:#1b1e23;--text:#eceef1;--muted:#b9bec6;--line:#737a85;--link:#8fc0ff;--code:#252a31}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121417;--card:#1b1e23;--text:#eceef1;
+--muted:#b9bec6;--line:#737a85;--link:#8fc0ff;--code:#252a31}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;font-size:1.125rem;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.1rem}
+article{max-width:38rem;margin:0 auto}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.skip{position:absolute;left:-999rem}
+.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.75rem 1rem;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+padding-top:.6rem;padding-bottom:.6rem}
+.brand,.button{display:inline-flex;align-items:center;min-height:3rem}
+.brand{font-size:1.35rem;font-weight:700;color:var(--text);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.6rem}
+.button{padding:.4rem 1rem;border:2px solid var(--line);border-radius:.6rem;background:var(--card);
+color:var(--text);font:inherit;font-size:1rem;text-decoration:none;cursor:pointer}
+.button:hover,.cards a:hover{border-color:var(--link);text-decoration:underline}
+main.wrap{padding-top:1.5rem;padding-bottom:3rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin:.4em 0 .7em}
+h2{font-size:1.45rem;line-height:1.3;margin:1.6em 0 .6em}
+h3{font-size:1.2rem;line-height:1.35}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.1rem}
+.cards section{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
+.cards h2{margin:0 0 .7rem;font-size:1.3rem}
+.cards ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.cards a{display:flex;align-items:center;min-height:3.25rem;padding:.55rem .9rem;
+border:2px solid var(--line);border-radius:.6rem;font-weight:600}
+.empty,.category{color:var(--muted)}
+.category{margin:0}
+img{max-width:100%;height:auto;border-radius:.5rem}
+.video{display:block}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:.5rem}
+.video-link{display:inline-flex;align-items:center;min-height:3rem}
+pre,code{background:var(--code);border-radius:.35rem;font-size:.95em}
+code{padding:.1em .3em}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{padding:0}
+blockquote{margin:1em 0;padding:.1em 1rem;border-left:.3rem solid var(--link)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;min-width:100%}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;overflow-wrap:normal}
+th:not([align]){text-align:left}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+footer a{display:inline-flex;align-items:center;min-height:3rem}
 </style>
+<script>
+(function(){
+var root=document.documentElement,key="hh-theme";
+try{var saved=localStorage.getItem(key);if(saved==="dark"||saved==="light")root.dataset.theme=saved}catch(e){}
+function dark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+document.addEventListener("DOMContentLoaded",function(){
+var button=document.getElementById("theme");
+function label(){button.textContent=dark()?"\u2600\uFE0F Açık tema":"\uD83C\uDF19 Koyu tema"}
+button.hidden=false;label();
+button.addEventListener("click",function(){
+var next=dark()?"light":"dark";root.dataset.theme=next;
+try{localStorage.setItem(key,next)}catch(e){}label()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",label);
+});
+})();
+</script>
 </head>
 <body>
-<header><a href="index.html">HemenHocam</a></header>
-<main><p>burçin1 manuel not ekledi</p></main>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header><div class="wrap">
+<a class="brand" href="index.html">HemenHocam</a>
+<nav aria-label="Site menüsü"><a class="button" href="index.html">← Ana Sayfa</a><button class="button" id="theme" type="button" hidden>Tema</button></nav>
+</div></header>
+<main class="wrap" id="icerik" tabindex="-1"><article><p class="category">Teknoloji ve yapay zekâ</p>
+<h1>Burçin1</h1>
+<p>burçin1 manuel not ekledi</p>
+<p><span class="video"><iframe allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/3own2ssOZnY" title="Videonun açıklaması"></iframe><a class="video-link" href="https://youtu.be/3own2ssOZnY" rel="noopener noreferrer">Videoyu YouTube'da aç</a></span></p>
+<p><img alt="Çiçek fotoğrafı" loading="lazy" src="media/d8a1a98fbf333ff8.jpg"></p></article></main>
+<footer><div class="wrap"><p><a href="index.html">← Ana Sayfaya dön</a></p></div></footer>
 </body>
 </html>
