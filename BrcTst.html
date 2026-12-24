@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Xl4wfuufMRhVlMW5lCsKwII1cySvKgLocvBnOkMP/k8='; script-src 'sha256-YUoNNIIkuKM8bGD42W5BBY+k2NX09SXXnfO4y0nmQgk='; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-PCLlyhhHnMHkBafIP/syekNBhqTAr4UcFiAAaTVUkjg='; script-src 'sha256-ewPB8F7rze5Yqt5dXhIcov021Kd8697CPe/vHucXY3s='; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Burçin1 | HemenHocam</title>
@@ -46,6 +46,18 @@ border:2px solid var(--line);border-radius:.6rem;font-weight:600}
 .empty,.category{color:var(--muted)}
 .category{margin:0}
 img{max-width:100%;height:auto;border-radius:.5rem}
+.zoom{display:inline-block;max-width:100%;text-decoration:none;cursor:zoom-in}
+.zoom img{display:block}
+.zoom-hint{display:flex;align-items:center;min-height:3rem;font-size:1rem;font-weight:600}
+.lightbox{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;
+padding:.75rem;background:var(--bg);color:var(--text)}
+.lightbox[open]{display:flex;flex-direction:column;gap:.75rem}
+.lightbox .button{align-self:flex-end;flex:none;min-height:3.5rem;padding:.5rem 1.5rem;font-size:1.2rem;
+font-weight:700}
+.lightbox-frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lightbox-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0}
+.lightbox p{flex:none;max-height:25%;overflow:auto;margin:0;text-align:center}
+.locked{overflow:hidden}
 .video{display:block}
 .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:.5rem}
 .video-link{display:inline-flex;align-items:center;min-height:3rem}
@@ -74,7 +86,34 @@ button.addEventListener("click",function(){
 var next=dark()?"light":"dark";root.dataset.theme=next;
 try{localStorage.setItem(key,next)}catch(e){}label()});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",label);
+lightbox();
 });
+function lightbox(){
+var links=document.querySelectorAll("a.zoom");
+if(!links.length||!window.HTMLDialogElement)return;
+function make(tag,name,parent){var e=document.createElement(tag);if(name)e.className=name;parent.appendChild(e);return e}
+var box=make("dialog","lightbox",document.body);
+box.setAttribute("aria-label","Büyütülmüş görsel");
+var close=make("button","button",box);
+close.type="button";close.textContent="✕ Kapat";
+var frame=make("div","lightbox-frame",box),image=make("img","",frame),caption=make("p","",box),opener=null;
+function open(link){
+var small=link.querySelector("img");
+opener=link;image.src=link.getAttribute("href");image.alt=small.alt;
+caption.textContent=small.alt;caption.hidden=!small.alt;
+root.classList.add("locked");box.showModal();close.focus()}
+links.forEach(function(link){
+link.setAttribute("role","button");link.setAttribute("aria-haspopup","dialog");
+link.addEventListener("click",function(e){
+if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+e.preventDefault();open(link)});
+link.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();open(link)}})});
+close.addEventListener("click",function(){box.close()});
+box.addEventListener("click",function(e){if(e.target===box||e.target===frame)box.close()});
+box.addEventListener("close",function(){
+root.classList.remove("locked");image.removeAttribute("src");
+if(opener)opener.focus({preventScroll:true})});
+}
 })();
 </script>
 </head>
@@ -88,7 +127,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",label);
 <h1>Burçin1</h1>
 <p>burçin1 manuel not ekledi</p>
 <p><span class="video"><iframe allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/3own2ssOZnY" title="Videonun açıklaması"></iframe><a class="video-link" href="https://youtu.be/3own2ssOZnY" rel="noopener noreferrer">Videoyu YouTube'da aç</a></span></p>
-<p><img alt="Çiçek fotoğrafı" loading="lazy" src="media/d8a1a98fbf333ff8.jpg"></p></article></main>
+<p><a aria-label="Görseli büyüt: Çiçek fotoğrafı" class="zoom" href="media/d8a1a98fbf333ff8.jpg"><img alt="Çiçek fotoğrafı" loading="lazy" src="media/d8a1a98fbf333ff8.jpg"><span aria-hidden="true" class="zoom-hint">🔍 Büyüt</span></a></p></article></main>
 <footer><div class="wrap"><p><a href="index.html">← Ana Sayfaya dön</a></p></div></footer>
 </body>
 </html>
